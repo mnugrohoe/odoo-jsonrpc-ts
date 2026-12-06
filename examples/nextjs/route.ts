@@ -1,6 +1,6 @@
 // Copy to: app/api/stock/route.ts
 import { NextResponse } from 'next/server';
-import { OdooRpcError } from 'odoo-jsonrpc-fast';
+import { OdooRpcError } from 'odoo-jsonrpc-ts';
 import { odoo } from '@/lib/odoo';
 
 export async function GET(req: Request) {

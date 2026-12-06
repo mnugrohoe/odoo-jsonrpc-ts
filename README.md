@@ -1,10 +1,10 @@
-# odoo-jsonrpc-fast
+# odoo-jsonrpc-ts
 
 Zero-dependency, TypeScript-native **Odoo 16** client for **Node.js** and **Next.js** (server side).
 It talks to Odoo's built-in `/jsonrpc` endpoint instead of XML-RPC, so Node never has to parse XML.
 
 ```
-search_read 5000 rows x 8 fields    odoo-xmlrpc  978.9 ms   →   odoo-jsonrpc-fast  14.9 ms   (~65x)
+search_read 5000 rows x 8 fields    odoo-xmlrpc  978.9 ms   →   odoo-jsonrpc-ts  14.9 ms   (~65x)
 ```
 
 ## Why XML-RPC libraries feel slow in Node
@@ -42,14 +42,14 @@ More detail is in [`docs/RESEARCH.md`](docs/RESEARCH.md).
 ## Install
 
 ```bash
-npm i github:mnugrohoe/odoo-jsonrpc-fast
+npm i github:mnugrohoe/odoo-jsonrpc-ts
 # or copy src/ into your project (about 850 lines, no deps)
 ```
 
 ## Usage
 
 ```ts
-import { OdooClient, m2o } from 'odoo-jsonrpc-fast';
+import { OdooClient, m2o } from 'odoo-jsonrpc-ts';
 
 const odoo = new OdooClient({
   url: 'https://erp.example.com',
@@ -82,7 +82,7 @@ const all = await odoo.searchReadAll('stock.move', [['state', '=', 'done']], {
 });
 
 // Model proxy + x2many commands
-import { Command } from 'odoo-jsonrpc-fast';
+import { Command } from 'odoo-jsonrpc-ts';
 const so = odoo.model('sale.order');
 const id = await so.create({
   partner_id: 7,
@@ -99,7 +99,7 @@ Create **one** client per server process. Reusing it keeps the cached uid, keep-
 ```ts
 // lib/odoo.ts
 import 'server-only';
-import { OdooClient } from 'odoo-jsonrpc-fast';
+import { OdooClient } from 'odoo-jsonrpc-ts';
 
 const g = globalThis as unknown as { __odoo?: OdooClient };
 
@@ -135,7 +135,7 @@ Never import the client into a `'use client'` file. The API key must stay on the
 ### Errors
 
 ```ts
-import { OdooRpcError, OdooAuthError } from 'odoo-jsonrpc-fast';
+import { OdooRpcError, OdooAuthError } from 'odoo-jsonrpc-ts';
 
 try {
   await odoo.call('stock.picking', 'button_validate', [[pickingId]]);
@@ -170,7 +170,7 @@ The XML numbers also include the emulator's JS XML encoding. The **parse-only** 
 ```
 Node v22.23.5 — median of N runs (lower is better)
 
-| Scenario                                   | odoo-xmlrpc | odoo-jsonrpc-fast | Speed-up |
+| Scenario                                   | odoo-xmlrpc | odoo-jsonrpc-ts | Speed-up |
 |--------------------------------------------|------------:|------------------:|---------:|
 | search_read 5000 rows x 8 fields           |    978.9 ms |           14.9 ms |    65.7x |
 | search_read 500 rows x 8 fields            |     89.3 ms |            2.7 ms |    32.9x |

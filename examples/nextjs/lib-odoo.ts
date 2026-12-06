@@ -1,6 +1,6 @@
 // Copy to: lib/odoo.ts in your Next.js app
 import 'server-only';
-import { OdooClient } from 'odoo-jsonrpc-fast';
+import { OdooClient } from 'odoo-jsonrpc-ts';
 
 const g = globalThis as unknown as { __odoo?: OdooClient };
 

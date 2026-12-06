@@ -1,5 +1,5 @@
 {
-  "name": "odoo-jsonrpc-fast",
+  "name": "odoo-jsonrpc-ts",
   "version": "0.1.0",
   "description": "Zero-dependency, TypeScript-native Odoo 16 JSON-RPC client for Node.js and Next.js — faster than XML-RPC wrappers.",
   "type": "module",
@@ -24,7 +24,7 @@
   "keywords": ["odoo", "odoo16", "jsonrpc", "xmlrpc", "erp", "nextjs", "typescript"],
   "author": "Muhamad Nugroho Eko Saputro",
   "license": "MIT",
-  "repository": { "type": "git", "url": "https://github.com/mnugrohoe/odoo-jsonrpc-fast.git" },
+  "repository": { "type": "git", "url": "https://github.com/mnugrohoe/odoo-jsonrpc-ts.git" },
   "devDependencies": {
     "@types/node": "^22.10.0",
     "odoo-xmlrpc": "^1.0.8",

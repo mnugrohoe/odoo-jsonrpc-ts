@@ -1,5 +1,5 @@
 /**
- * Client-side overhead benchmark: odoo-jsonrpc-fast vs odoo-xmlrpc (npm).
+ * Client-side overhead benchmark: odoo-jsonrpc-ts vs odoo-xmlrpc (npm).
  * Both talk to the same local Odoo-16 emulator with identical data, so the
  * difference is purely what happens inside Node (encoding, parsing, connections, auth).
  *
@@ -71,7 +71,7 @@ async function main() {
   ];
 
   console.log(`\nNode ${process.version} — median of N runs (lower is better)\n`);
-  console.log('| Scenario | odoo-xmlrpc | odoo-jsonrpc-fast | Speed-up |');
+  console.log('| Scenario | odoo-xmlrpc | odoo-jsonrpc-ts | Speed-up |');
   console.log('|---|---:|---:|---:|');
   for (const [name, runs, j, x] of scenarios) {
     const rx = await time('xml', runs, x);
